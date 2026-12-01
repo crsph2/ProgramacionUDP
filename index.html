@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ficha Didáctica: Programación</title>
+<style>
+  :root{
+    --ink:#0e2a47;
+    --ink-2:#1d3f63;
+    --accent:#c8102e;
+    --accent-soft:#fdeef0;
+    --bg:#eef2f7;
+    --card:#ffffff;
+    --line:#dbe3ec;
+    --muted:#6c7d8f;
+    --radius:14px;
+  }
+
+  *{ box-sizing:border-box; }
+
+  body{
+    margin:0;
+    font-family:"Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    background:
+      radial-gradient(1200px 420px at 50% -180px, #dde7f3 0%, rgba(221,231,243,0) 70%),
+      var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:40px;
+  }
+
+  /* ---------------- Barra superior ---------------- */
+  .topbar{
+    display:flex; align-items:center; gap:20px; flex-wrap:wrap;
+    padding:16px 28px;
+    background:#fff;
+    border-bottom:1px solid var(--line);
+    box-shadow:0 4px 18px rgba(14,42,71,.06);
+    position:sticky; top:0; z-index:20;
+  }
+  .brand{ display:flex; align-items:center; gap:16px; flex:1 1 380px; min-width:0; }
+  .logo{ height:54px; width:auto; display:block; }
+  .brand-text h1{ font-size:1.28rem; margin:0; letter-spacing:-.01em; }
+  .brand-text p{ margin:2px 0 0; font-size:.85rem; color:var(--muted); }
+
+  .role-switch{
+    display:inline-flex; gap:4px; padding:4px;
+    background:#eef2f7; border:1px solid var(--line); border-radius:999px;
+  }
+  .role-btn{
+    border:0; background:transparent; font:inherit; font-weight:600; font-size:.85rem;
+    color:var(--muted); padding:8px 16px; border-radius:999px; cursor:pointer;
+    transition:background .18s, color .18s, box-shadow .18s;
+  }
+  .role-btn:hover{ color:var(--ink); }
+  .role-btn.active{ background:var(--ink); color:#fff; box-shadow:0 2px 8px rgba(14,42,71,.25); }
+
+  /* ---------------- Layout ---------------- */
+  .wrap{ max-width:1040px; margin:0 auto; padding:22px 20px 0; }
+
+  .hint{
+    display:flex; align-items:center; gap:10px;
+    padding:12px 16px; border-radius:12px; font-size:.88rem;
+    margin-bottom:16px; border:1px dashed transparent;
+  }
+  body[data-role="docente"] .hint{ background:#fff7f8; border-color:rgba(200,16,46,.35); color:#8c1024; }
+  body[data-role="estudiante"] .hint{ background:#eef5ff; border-color:#b9d2f0; color:#1d3f63; }
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 24px;
+    margin-bottom:18px;
+    box-shadow:0 6px 20px rgba(14,42,71,.05);
+  }
+
+  .card-head{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:12px; flex-wrap:wrap; margin-bottom:14px;
+  }
+  .card-head h2{
+    margin:0; font-size:1.02rem; letter-spacing:.04em;
+    text-transform:uppercase; color:var(--ink);
+    display:flex; align-items:center; gap:10px;
+  }
+  .num-badge{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:30px; height:30px; border-radius:9px;
+    background:var(--accent); color:#fff; font-size:.82rem; font-weight:700;
+  }
+  .tag{
+    font-size:.7rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--accent); background:var(--accent-soft);
+    padding:5px 11px; border-radius:999px;
+  }
+  .lead{ margin:0 0 12px; color:var(--muted); font-size:.9rem; }
+  .sub{
+    margin:22px 0 6px; font-size:.78rem; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--ink-2);
+  }
+
+  /* ---------------- Campos ---------------- */
+  .meta-card{ display:grid; grid-template-columns:160px 1fr; gap:12px; }
+
+  .grid-4{ display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; }
+
+  .field{
+    display:flex; flex-direction:column; gap:3px;
+    padding:10px 14px;
+    border:1px solid var(--line); border-radius:10px;
+    background:#fbfcfe;
+  }
+  .field-label{
+    font-size:.68rem; letter-spacing:.09em; text-transform:uppercase;
+    color:var(--muted); font-weight:700;
+  }
+
+  .ra-list{ display:flex; flex-direction:column; gap:12px; }
+  .ra-row{ display:flex; gap:12px; align-items:flex-start; }
+  .chip{
+    flex:none; background:var(--ink); color:#fff; font-weight:700;
+    font-size:.72rem; letter-spacing:.05em; padding:4px 9px; border-radius:6px;
+    margin-top:1px;
+  }
+
+  .cont-list{ display:flex; flex-direction:column; gap:10px; }
+  .cont-row{ display:flex; gap:12px; align-items:flex-start; }
+  .cont-num{
+    flex:none; width:26px; height:26px; border-radius:50%;
+    display:inline-flex; align-items:center; justify-content:center;
+    border:2px solid var(--accent); color:var(--accent);
+    font-size:.72rem; font-weight:700;
+  }
+
+  /* ---------------- Editables ---------------- */
+  .editable{ outline:none; border-radius:6px; padding:1px 3px; transition:background .15s, box-shadow .15s; }
+  .editable[contenteditable="true"]{
+    cursor:text;
+    box-shadow:inset 0 -1px 0 rgba(200,16,46,.45);
+  }
+  .editable[contenteditable="true"]:hover{ background:#fff6f7; }
+  .editable[contenteditable="true"]:focus{
+    background:#fff;
+    box-shadow:inset 0 0 0 2px rgba(200,16,46,.45);
+  }
+  .editable[contenteditable="true"]:empty::before{
+    content:attr(data-placeholder);
+    color:#a9b5c2; font-weight:400;
+  }
+
+  /* ---------------- Preguntas / acordeón ---------------- */
+  .q{
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:#fff;
+    margin-bottom:12px;
+    overflow:hidden;
+    transition:border-color .18s, box-shadow .18s;
+  }
+  .q.open{ border-color:#c3d2e4; box-shadow:0 4px 16px rgba(14,42,71,.07); }
+
+  .q-head{
+    display:flex; align-items:flex-start; gap:12px;
+    padding:14px 16px; cursor:pointer; user-select:none;
+    outline:none;
+  }
+  .q-head:focus-visible{ box-shadow:inset 0 0 0 2px rgba(200,16,46,.4); }
+  .q-tag{
+    flex:none;
+    font-size:.68rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase;
+    color:var(--accent); background:var(--accent-soft);
+    padding:4px 9px; border-radius:999px; white-space:nowrap; margin-top:2px;
+  }
+  .q-title{ flex:1; font-weight:600; color:var(--ink); }
+  .chev{
+    flex:none; color:var(--muted); font-size:1.05rem; line-height:1.2;
+    transition:transform .2s ease; margin-top:2px;
+  }
+  .q.open .chev{ transform:rotate(180deg); }
+
+  .q-body{ display:none; padding:0 16px 16px; }
+  .q.open .q-body{ display:block; }
+
+  textarea.answer{
+    width:100%; min-height:110px; resize:vertical;
+    border:1px solid var(--line); border-radius:10px;
+    padding:12px 14px; font:inherit; color:var(--ink);
+    background:#fbfcfe; transition:border-color .15s, box-shadow .15s, background .15s;
+  }
+  textarea.answer:focus{
+    outline:none; border-color:var(--accent); background:#fff;
+    box-shadow:0 0 0 3px rgba(200,16,46,.12);
+  }
+  textarea.answer.locked{
+    background:#f5f7fa; color:#41505f; cursor:default; border-style:dashed;
+  }
+
+  .opts{ display:flex; flex-wrap:wrap; gap:10px; }
+  .opt{
+    display:inline-flex; align-items:center; gap:9px;
+    padding:9px 15px; border:1px solid var(--line); border-radius:999px;
+    background:#fbfcfe; cursor:pointer; font-size:.93rem;
+    transition:border-color .15s, background .15s, box-shadow .15s;
+  }
+  .opt:hover{ border-color:#c3d2e4; background:#f6f9fd; }
+  .opt input{ accent-color:var(--accent); width:16px; height:16px; margin:0; cursor:pointer; }
+  .opt input:disabled{ cursor:default; }
+  .opt:has(input:checked){ border-color:var(--accent); background:#fff5f6; box-shadow:0 0 0 2px rgba(200,16,46,.10); }
+
+  /* ---------------- Pie ---------------- */
+  .foot{
+    max-width:1040px; margin:8px auto 0; padding:0 20px;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:14px; flex-wrap:wrap;
+    font-size:.8rem; color:var(--muted);
+  }
+  .btn-ghost{
+    border:1px solid var(--line); background:#fff; color:var(--ink);
+    font:inherit; font-size:.8rem; font-weight:600;
+    padding:8px 14px; border-radius:9px; cursor:pointer;
+    transition:background .15s, border-color .15s;
+  }
+  .btn-ghost:hover{ background:#fdeef0; border-color:rgba(200,16,46,.35); color:var(--accent); }
+
+  .docente-only{ display:none !important; }
+  body[data-role="docente"] .docente-only{ display:inline-flex !important; }
+
+  /* ---------------- Responsive ---------------- */
+  @media (max-width: 820px){
+    .grid-4{ grid-template-columns:repeat(2, 1fr); }
+  }
+  @media (max-width: 620px){
+    .topbar{ padding:14px 18px; }
+    .logo{ height:42px; }
+    .brand-text h1{ font-size:1.08rem; }
+    .meta-card{ grid-template-columns:1fr; }
+    .grid-4{ grid-template-columns:1fr; }
+    .card{ padding:18px 16px; }
+    .q-head{ flex-wrap:wrap; }
+  }
+
+  @media print{
+    .topbar, .foot, .role-switch, .hint{ display:none !important; }
+    body{ background:#fff; }
+    .card{ box-shadow:none; border-color:#ccc; page-break-inside:avoid; }
+    .q-body{ display:block !important; }
+  }
+</style>
+</head>
+<body data-role="estudiante">
+
+  <!-- ==================== BARRA SUPERIOR ==================== -->
+  <header class="topbar">
+    <div class="brand">
+      <img class="logo" src="747_LOGO_FACULTAD_INGYCIEN-01.png" alt="Facultad de Ingeniería y Ciencias · UDP" />
+      <div class="brand-text">
+        <h1>Ficha Didáctica: Programación</h1>
+        <p>Ingeniería Civil Informática · Primer año</p>
+      </div>
+    </div>
+
+    <div class="role-switch" role="group" aria-label="Cambiar de vista">
+      <button class="role-btn" type="button" data-role="docente" aria-pressed="false">Vista Docente</button>
+      <button class="role-btn" type="button" data-role="estudiante" aria-pressed="true">Vista Estudiante</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <div class="hint" id="hint" role="status"></div>
+
+    <!-- ==================== FICHA N° / UNIDAD ==================== -->
+    <section class="card meta-card">
+      <div class="field">
+        <span class="field-label">Ficha N°</span>
+        <span class="editable" data-key="meta.fichaNum" data-owner="docente" data-placeholder="N°"></span>
+      </div>
+      <div class="field">
+        <span class="field-label">Unidad / Tema</span>
+        <span class="editable" data-key="meta.unidad" data-owner="docente" data-placeholder="Unidad y tema de la ficha"></span>
+      </div>
+    </section>
+
+    <!-- ==================== DOCENTE ==================== -->
+    <section class="card">
+      <div class="card-head">
+        <h2>Docente</h2>
+        <span class="tag">Resultados de aprendizaje</span>
+      </div>
+
+      <p class="lead">Al finalizar esta ficha, el estudiante será capaz de:</p>
+
+      <div class="ra-list">
+        <div class="ra-row">
+          <span class="chip">RA1</span>
+          <span class="editable" data-key="docente.ra1" data-owner="docente" data-placeholder="Resultado de aprendizaje 1"></span>
+        </div>
+        <div class="ra-row">
+          <span class="chip">RA2</span>
+          <span class="editable" data-key="docente.ra2" data-owner="docente" data-placeholder="Resultado de aprendizaje 2"></span>
+        </div>
+        <div class="ra-row">
+          <span class="chip">RA3</span>
+          <span class="editable" data-key="docente.ra3" data-owner="docente" data-placeholder="Resultado de aprendizaje 3"></span>
+        </div>
+      </div>
+
+      <h3 class="sub">Contenidos</h3>
+      <p class="lead">Temas de programación que se revisan en esta ficha:</p>
+
+      <div class="cont-list">
+        <div class="cont-row">
+          <span class="cont-num">01</span>
+          <span class="editable" data-key="docente.c1" data-owner="docente" data-placeholder="Contenido 01"></span>
+        </div>
+        <div class="cont-row">
+          <span class="cont-num">02</span>
+          <span class="editable" data-key="docente.c2" data-owner="docente" data-placeholder="Contenido 02"></span>
+        </div>
+        <div class="cont-row">
+          <span class="cont-num">03</span>
+          <span class="editable" data-key="docente.c3" data-owner="docente" data-placeholder="Contenido 03"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ESTUDIANTE ==================== -->
+    <section class="card">
+      <div class="card-head">
+        <h2>Estudiante</h2>
+      </div>
+
+      <div class="grid-4">
+        <div class="field">
+          <span class="field-label">Nombre</span>
+          <span class="editable" data-key="estudiante.nombre" data-owner="estudiante" data-placeholder="Tu nombre"></span>
+        </div>
+        <div class="field">
+          <span class="field-label">Sección</span>
+          <span class="editable" data-key="estudiante.seccion" data-owner="estudiante" data-placeholder="—"></span>
+        </div>
+        <div class="field">
+          <span class="field-label">Fecha</span>
+          <span class="editable" data-key="estudiante.fecha" data-owner="estudiante" data-placeholder="dd/mm/aaaa"></span>
+        </div>
+        <div class="field">
+          <span class="field-label">Puntaje</span>
+          <span class="editable" data-key="estudiante.puntaje" data-owner="docente" data-placeholder="—"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 01 · REVISIÓN DE CONTENIDOS ==================== -->
+    <section class="card">
+      <div class="card-head">
+        <h2><span class="num-badge">01</span> Revisión de contenidos</h2>
+        <span class="tag">Responde antes de programar</span>
+      </div>
+
+      <div id="preguntas"></div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <span>Ficha Didáctica · Programación · Ingeniería Civil Informática · UDP</span>
+    <button class="btn-ghost docente-only" type="button" id="resetBtn">Restablecer ficha</button>
+  </footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================
+     1. ESTADO POR DEFECTO
+     ========================================================= */
+  var KEY = 'ficha-programacion-udp-v1';
+
+  var DEFAULT_STATE = {
+    role: 'estudiante',
+
+    meta: {
+      fichaNum: '01',
+      unidad: 'Unidad 1 · Fundamentos de programación'
+    },
+
+    docente: {
+      ra1: 'Identificar los conceptos básicos de la programación: algoritmo, variable, tipo de dato y estructura de control.',
+      ra2: 'Diseñar algoritmos simples en pseudocódigo para resolver problemas cotidianos.',
+      ra3: 'Implementar programas básicos en Python aplicando buenas prácticas de legibilidad.',
+      c1: 'Algoritmos y pseudocódigo',
+      c2: 'Variables, tipos de datos y operadores',
+      c3: 'Estructuras de control: condicionales y ciclos'
+    },
+
+    estudiante: {
+      nombre: '',
+      seccion: '',
+      fecha: '',
+      puntaje: ''
+    },
+
+    preguntas: [
+      {
+        tag: 'P1 · Concepto',
+        pregunta: '¿Qué es un algoritmo y para qué sirve?',
+        tipo: 'texto',
+        respuesta: ''
+      },
+      {
+        tag: 'P2 · Concepto',
+        pregunta: 'Explica con tus palabras la diferencia entre una variable y una constante.',
+        tipo: 'texto',
+        respuesta: ''
+      },
+      {
+        tag: 'P3 · Aplicación',
+        pregunta: 'Escribe en pseudocódigo los pasos para calcular el promedio de tres notas.',
+        tipo: 'texto',
+        respuesta: ''
+      },
+      {
+        tag: 'P4 · Preparación',
+        pregunta: 'Marca los ítems que ya tienes listos para esta ficha:',
+        tipo: 'check',
+        opciones: [
+          { t: 'Leí la ficha completa', v: false },
+          { t: 'Tengo el entorno de programación instalado', v: false },
+          { t: 'Revisé el material de la unidad', v: false },
+          { t: 'Anoté mis dudas para el docente', v: false }
+        ]
+      },
+      {
+        tag: 'P5 · Mi nivel de energía',
+        pregunta: '¿Cómo te sientes para comenzar esta ficha?',
+        tipo: 'energia',
+        opciones: [
+          { t: 'Bajo', v: false },
+          { t: 'Medio', v: false },
+          { t: 'Alto', v: false }
+        ]
+      }
+    ]
+  };
+
+  /* =========================================================
+     2. UTILIDADES DE ESTADO
+     ========================================================= */
+  function isObj(v) { return v !== null && typeof v === 'object'; }
+
+  function deepMerge(base, over) {
+    if (over === undefined) {
+      return isObj(base) ? JSON.parse(JSON.stringify(base)) : base;
+    }
+    if (Array.isArray(base) || Array.isArray(over) ||
+        !isObj(base) || !isObj(over)) {
+      return over;
+    }
+    var out = {};
+    for (var k in base) { out[k] = deepMerge(base[k], over[k]); }
+    for (var k2 in over) { if (!(k2 in base)) { out[k2] = over[k2]; } }
+    return out;
+  }
+
+  var state = (function load() {
+    var parsed = null;
+    try { parsed = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { parsed = null; }
+    return deepMerge(DEFAULT_STATE, parsed || {});
+  })();
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* modo privado */ }
+  }
+
+  function getPath(obj, path) {
+    return path.split('.').reduce(function (o, k) {
+      return (o === null || o === undefined) ? undefined : o[k];
+    }, obj);
+  }
+
+  function setPath(obj, path, value) {
+    var keys = path.split('.');
+    var last = keys.pop();
+    var target = obj;
+    for (var i = 0; i < keys.length; i++) { target = target[keys[i]]; }
+    if (target) { target[last] = value; }
+  }
+
+  /* =========================================================
+     3. HELPERS DOM
+     ========================================================= */
+  function el(tag, cls, attrs) {
+    var node = document.createElement(tag);
+    if (cls) { node.className = cls; }
+    if (attrs) {
+      for (var k in attrs) { node.setAttribute(k, attrs[k]); }
+    }
+    return node;
+  }
+
+  /* =========================================================
+     4. RENDER
+     ========================================================= */
+
+  /* Campos estáticos escritos en el HTML */
+  function renderStatic() {
+    var nodes = document.querySelectorAll('.editable[data-key]');
+    Array.prototype.forEach.call(nodes, function (node) {
+      var v = getPath(state, node.dataset.key);
+      node.textContent = (v === undefined || v === null) ? '' : String(v);
+    });
+  }
+
+  function buildAnswer(q, i) {
+    /* --- Respuesta abierta --- */
+    if (q.tipo === 'texto') {
+      var ta = el('textarea', 'answer', {
+        'data-key': 'preguntas.' + i + '.respuesta',
+        'data-owner': 'estudiante',
+        'rows': '4',
+        'placeholder': 'Escribe aquí tu respuesta…'
+      });
+      ta.value = q.respuesta || '';
+      return ta;
+    }
+
+    /* --- Alternativas (checkbox / radio) --- */
+    var wrap = el('div', 'opts');
+    var inputType = (q.tipo === 'energia') ? 'radio' : 'checkbox';
+    var opciones = q.opciones || [];
+
+    opciones.forEach(function (op, j) {
+      var label = el('label', 'opt');
+
+      var input = el('input', null, {
+        type: inputType,
+        name: 'q' + i,
+        'data-q': String(i),
+        'data-o': String(j)
+      });
+      input.checked = !!op.v;
+
+      var text = el('span', 'editable', {
+        'data-key': 'preguntas.' + i + '.opciones.' + j + '.t',
+        'data-owner': 'docente',
+        'data-placeholder': 'Alternativa'
+      });
+      text.textContent = op.t || '';
+
+      label.appendChild(input);
+      label.appendChild(text);
+      wrap.appendChild(label);
+    });
+
+    return wrap;
+  }
+
+  function buildQuestion(q, i) {
+    var article = el('article', 'q');
+    article.dataset.idx = String(i);
+
+    var head = el('div', 'q-head', {
+      role: 'button',
+      tabindex: '0',
+      'aria-expanded': 'false'
+    });
+
+    var tag = el('span', 'q-tag editable', {
+      'data-key': 'preguntas.' + i + '.tag',
+      'data-owner': 'docente',
+      'data-placeholder': 'Etiqueta'
+    });
+    tag.textContent = q.tag || '';
+
+    var title = el('span', 'q-title editable', {
+      'data-key': 'preguntas.' + i + '.pregunta',
+      'data-owner': 'docente',
+      'data-placeholder': 'Escribe aquí la pregunta'
+    });
+    title.textContent = q.pregunta || '';
+
+    var chev = el('span', 'chev', { 'aria-hidden': 'true' });
+    chev.textContent = '\u25BE';
+
+    head.appendChild(tag);
+    head.appendChild(title);
+    head.appendChild(chev);
+
+    var body = el('div', 'q-body');
+    body.appendChild(buildAnswer(q, i));
+
+    article.appendChild(head);
+    article.appendChild(body);
+    return article;
+  }
+
+  function renderPreguntas() {
+    var cont = document.getElementById('preguntas');
+    cont.innerHTML = '';
+    (state.preguntas || []).forEach(function (q, i) {
+      cont.appendChild(buildQuestion(q, i));
+    });
+  }
+
+  /* =========================================================
+     5. VISTAS (DOCENTE / ESTUDIANTE)
+     ========================================================= */
+  function applyRole() {
+    var role = (state.role === 'docente') ? 'docente' : 'estudiante';
+    document.body.dataset.role = role;
+
+    /* Campos editables según el dueño del dato */
+    var owners = document.querySelectorAll('[data-owner]');
+    Array.prototype.forEach.call(owners, function (node) {
+      var canEdit = (node.dataset.owner === role);
+
+      if (node.tagName === 'TEXTAREA') {
+        node.readOnly = !canEdit;
+        node.classList.toggle('locked', !canEdit);
+      } else {
+        node.setAttribute('contenteditable', canEdit ? 'true' : 'false');
+        node.classList.toggle('locked', !canEdit);
+      }
+    });
+
+    /* Casillas y radios: sólo el estudiante los marca */
+    var inputs = document.querySelectorAll('input[data-q]');
+    Array.prototype.forEach.call(inputs, function (inp) {
+      inp.disabled = (role !== 'estudiante');
+    });
+
+    /* Botones de vista */
+    var btns = document.querySelectorAll('.role-btn');
+    Array.prototype.forEach.call(btns, function (btn) {
+      var active = (btn.dataset.role === role);
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    /* Mensaje de contexto */
+    var hint = document.getElementById('hint');
+    if (role === 'docente') {
+      hint.textContent = 'Vista docente · Los textos subrayados son editables. Todo lo que edites aquí (N° de ficha, unidad, RA, contenidos y las preguntas de la sección del estudiante) se verá automáticamente en la vista del estudiante.';
+    } else {
+      hint.textContent = 'Vista estudiante · Haz clic en cada pregunta para desplegar el espacio de respuesta. Puedes completar tu nombre, sección y fecha; las respuestas quedan guardadas en este navegador.';
+    }
+  }
+
+  /* =========================================================
+     6. INTERACCIÓN
+     ========================================================= */
+
+  /* Acordeón */
+  function toggleQuestion(q) {
+    var open = q.classList.toggle('open');
+    var head = q.querySelector('.q-head');
+    if (head) { head.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  }
+
+  document.addEventListener('click', function (e) {
+    var head = e.target.closest ? e.target.closest('.q-head') : null;
+    if (!head) { return; }
+    /* Si se está editando un texto dentro de la cabecera, no colapsar */
+    if (e.target.closest && e.target.closest('[contenteditable="true"]')) { return; }
+    toggleQuestion(head.closest('.q'));
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') { return; }
+    if (e.target.classList && e.target.classList.contains('q-head')) {
+      e.preventDefault();
+      toggleQuestion(e.target.closest('.q'));
+    }
+  });
+
+  /* Escritura en campos editables (texto y textarea) */
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (!t.dataset || !t.dataset.key) { return; }
+
+    if (t.tagName === 'TEXTAREA') {
+      setPath(state, t.dataset.key, t.value);
+    } else if (t.isContentEditable) {
+      setPath(state, t.dataset.key, t.textContent);
+    } else {
+      return;
+    }
+    save();
+  });
+
+  /* Pegar siempre como texto plano en los editables */
+  document.addEventListener('paste', function (e) {
+    var t = e.target;
+    if (t.isContentEditable) {
+      e.preventDefault();
+      var text = (e.clipboardData || window.clipboardData).getData('text/plain');
+      document.execCommand('insertText', false, text);
+    }
+  });
+
+  /* Casillas y selección única */
+  document.addEventListener('change', function (e) {
+    var inp = e.target;
+    if (!inp.matches || !inp.matches('input[data-q]')) { return; }
+
+    var i = Number(inp.dataset.q);
+    var j = Number(inp.dataset.o);
+    var q = (state.preguntas || [])[i];
+    if (!q || !q.opciones) { return; }
+
+    if (inp.type === 'radio') {
+      q.opciones.forEach(function (op, k) { op.v = (k === j); });
+    } else {
+      q.opciones[j].v = inp.checked;
+    }
+    save();
+  });
+
+  /* Cambio de vista */
+  var roleButtons = document.querySelectorAll('.role-btn');
+  Array.prototype.forEach.call(roleButtons, function (btn) {
+    btn.addEventListener('click', function () {
+      state.role = btn.dataset.role;
+      save();
+      applyRole();
+    });
+  });
+
+  /* Restablecer (sólo visible en vista docente) */
+  var resetBtn = document.getElementById('resetBtn');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      var ok = window.confirm(
+        '¿Restablecer la ficha a su estado original?\n\nSe borrarán las ediciones y las respuestas guardadas en este navegador.'
+      );
+      if (ok) {
+        try { localStorage.removeItem(KEY); } catch (e) {}
+        window.location.reload();
+      }
+    });
+  }
+
+  /* =========================================================
+     7. INICIO
+     ========================================================= */
+  renderStatic();
+  renderPreguntas();
+  applyRole();
+
+})();
+</script>
+</body>
+</html>
