@@ -21,12 +21,32 @@ input,textarea,button{ font:inherit; color:inherit; }
 .hero-sub{ display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin:14px 0 0; }
 .pill{ background:var(--red); color:#fff; font:700 .82rem var(--mono); padding:5px 11px; border-radius:4px; }
 .hero-r{ flex:0 1 300px; display:flex; flex-direction:column; gap:10px; min-width:240px; }
-.logo-box{ border:1px dashed #777; border-radius:6px; min-height:40px; display:flex; align-items:center; justify-content:center; padding:6px 10px; background:#fff; }
-.logo-box img{ max-height:50px; max-width:100%; display:block; }
-.logo-fb{ display:none; font:400 .8rem var(--mono); color:#bbb; }
+.logo-box{
+  border:none;
+  border-radius:0;
+  min-height:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  background:transparent;
+  flex:none;
+}
+.logo-box img{
+  max-height:110px;
+  max-width:100%;
+  width:auto;
+  display:block;
+}
+.logo-fb{
+  display:none;
+  font:400 .8rem var(--mono);
+  color:#bbb;
+}
 .logo-box.no-logo{ background:transparent; }
 .logo-box.no-logo img{ display:none; }
 .logo-box.no-logo .logo-fb{ display:block; }
+
 .hero-field{ display:flex; gap:10px; align-items:baseline; font-weight:500; font-size:.92rem; }
 .hero-field > span:first-child{ flex:none; color:#ddd; }
 .hero-field .editable{ flex:1; border-bottom:1px solid #fff; min-height:1.5em; }
